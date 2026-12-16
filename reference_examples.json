@@ -1,0 +1,106 @@
+[
+  {
+    "input": {
+      "sensor_id": "P-101",
+      "temperature_c": 44.0,
+      "vibration_mm_s": 2.4,
+      "pressure_bar": 6.1
+    },
+    "expected": {
+      "sensor_id": "P-101",
+      "anomaly": false,
+      "score": 0.0278
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-102",
+      "temperature_c": 47.5,
+      "vibration_mm_s": 2.9,
+      "pressure_bar": 5.9
+    },
+    "expected": {
+      "sensor_id": "P-102",
+      "anomaly": false,
+      "score": 0.1041
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-103",
+      "temperature_c": 58.0,
+      "vibration_mm_s": 5.5,
+      "pressure_bar": 4.8
+    },
+    "expected": {
+      "sensor_id": "P-103",
+      "anomaly": true,
+      "score": 0.9868
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-104",
+      "temperature_c": 51.2,
+      "vibration_mm_s": 3.9,
+      "pressure_bar": 5.7
+    },
+    "expected": {
+      "sensor_id": "P-104",
+      "anomaly": true,
+      "score": 0.5368
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-105",
+      "temperature_c": 62.3,
+      "vibration_mm_s": 4.8,
+      "pressure_bar": 5.0
+    },
+    "expected": {
+      "sensor_id": "P-105",
+      "anomaly": true,
+      "score": 0.9689
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-106",
+      "temperature_c": 39.0,
+      "vibration_mm_s": 1.8,
+      "pressure_bar": 6.6
+    },
+    "expected": {
+      "sensor_id": "P-106",
+      "anomaly": false,
+      "score": 0.0041
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-107",
+      "temperature_c": 53.0,
+      "vibration_mm_s": 4.6,
+      "pressure_bar": 5.3
+    },
+    "expected": {
+      "sensor_id": "P-107",
+      "anomaly": true,
+      "score": 0.8631
+    }
+  },
+  {
+    "input": {
+      "sensor_id": "P-108",
+      "temperature_c": 46.0,
+      "vibration_mm_s": 6.2,
+      "pressure_bar": 5.5
+    },
+    "expected": {
+      "sensor_id": "P-108",
+      "anomaly": true,
+      "score": 0.9764
+    }
+  }
+]
