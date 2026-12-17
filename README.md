@@ -110,9 +110,7 @@ The parameters and the calculation are unchanged.
 ## What I would do next
 
 - Confirm the limits and the handling of zeros with Sam.
-- Use the logged scores to watch for drift, such as the share of anomalies rising over time.
 - Include the sensor ID in the log when a reading is rejected, so a faulty sensor is easier to find.
 - Add a Dockerfile, and run the tests automatically on every change.
 - Run it somewhere that checks `/health` and restarts the service if it stops. At the moment it stays down until someone starts it again.
-- Ask the gateway team whether readings are sent again if the service is down. If not, those readings are never scored.
-- Agree with the gateway team on authentication and expected traffic, then load test.
+- Ask whether readings are sent again if the service is down. If not, those readings are never scored.
