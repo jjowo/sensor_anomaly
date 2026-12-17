@@ -44,7 +44,7 @@ Request:
 Response:
 
 ```json
-{"sensor_id": "P-104", "anomaly": true, "score": 0.5368082899889803}
+{"sensor_id": "P-104", "anomaly": true, "score": 0.5368082899889803, "model_version": "1.2.0"}
 ```
 
 Bad input gets a 422 that names each field with a problem:
@@ -60,6 +60,17 @@ Bad input gets a 422 that names each field with a problem:
 ```
 
 The parameters load at startup, so if `model_params.json` is missing the service does not start.
+
+## Logs
+
+Each prediction and each rejected reading is logged as a timestamp, a level and a line of JSON:
+
+```
+2026-12-17 09:02:49,771 INFO {"event": "prediction", "sensor_id": "P-104", "anomaly": true, "score": 0.5368082899889803, "model_version": "1.2.0"}
+2026-12-17 09:02:50,023 WARNING {"event": "rejected", "errors": [{"field": "pressure_bar", "message": "Input should be less than or equal to 100"}]}
+```
+
+The model version is in every prediction, so a score can be traced back to the model that produced it.
 
 ## What I changed in Sam's code
 
@@ -99,7 +110,8 @@ The parameters and the calculation are unchanged.
 ## What I would do next
 
 - Confirm the limits and the handling of zeros with Sam.
-- Log each prediction with its sensor ID, score and model version, to help investigate alerts and spot drift.
+- Use the logged scores to watch for drift, such as the share of anomalies rising over time.
+- Include the sensor ID in the log when a reading is rejected, so a faulty sensor is easier to find.
 - Add a Dockerfile, and run the tests automatically on every change.
 - Run it somewhere that checks `/health` and restarts the service if it stops. At the moment it stays down until someone starts it again.
 - Ask the gateway team whether readings are sent again if the service is down. If not, those readings are never scored.

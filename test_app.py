@@ -25,6 +25,7 @@ def test_reference_examples(example):
     assert result["anomaly"] == expected["anomaly"]
     # Sam's scores are rounded to 4 decimal places
     assert result["score"] == pytest.approx(expected["score"], abs=0.0001)
+    assert result["model_version"] == "1.2.0"
 
 
 def test_health():
@@ -82,3 +83,16 @@ def test_zero_readings_are_accepted():
     response = client.post("/predict", json=reading)
     assert response.status_code == 200
     assert response.json()["anomaly"] is False
+
+
+def test_prediction_is_logged(caplog):
+    caplog.set_level("INFO", logger="pump_service")
+    response = client.post("/predict", json=GOOD_READING)
+    assert json.loads(caplog.messages[0]) == {"event": "prediction", **response.json()}
+
+
+def test_rejected_reading_is_logged(caplog):
+    client.post("/predict", json={**GOOD_READING, "pressure_bar": 2000})
+    log = json.loads(caplog.messages[0])
+    assert log["event"] == "rejected"
+    assert log["errors"][0]["field"] == "pressure_bar"

@@ -15,9 +15,8 @@ def predict(reading):
     # reading is a dict from the sensor gateway, e.g.
     # {"sensor_id": "P-104", "temperature_c": 51.2, "vibration_mm_s": 3.9, "pressure_bar": 5.7}
     x = []
-    for name in PARAMS['features']:
+    for name in PARAMS["features"]:
         x.append(reading[name])
-
 
     # standardise
     z = PARAMS["bias"]

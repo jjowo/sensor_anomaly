@@ -1,9 +1,15 @@
+import json
+import logging
+
 from fastapi import FastAPI
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 
 from anomaly_model import PARAMS, predict
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+logger = logging.getLogger("pump_service")
 
 app = FastAPI(title="Pump anomaly service")
 
@@ -22,6 +28,7 @@ class Reading(BaseModel):
 def validation_error(request, exc):
     # FastAPI echoes the bad input by default, which crashes on NaN/Infinity
     errors = [{"field": e["loc"][-1], "message": e["msg"]} for e in exc.errors()]
+    logger.warning(json.dumps({"event": "rejected", "errors": errors}))
     return JSONResponse(status_code=422, content={"errors": errors})
 
 
@@ -32,4 +39,7 @@ def health():
 
 @app.post("/predict")
 def predict_reading(reading: Reading):
-    return predict(reading.model_dump())
+    result = predict(reading.model_dump())
+    result["model_version"] = PARAMS["version"]
+    logger.info(json.dumps({"event": "prediction", **result}))
+    return result
